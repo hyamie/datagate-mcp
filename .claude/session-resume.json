@@ -1,0 +1,28 @@
+{
+  "timestamp": "2026-12-17T18:05:00-06:00",
+  "session_date": "2026-12-17",
+  "verification_status": "skipped",
+  "completed": [
+    "2026-12-17: Used the datagate-mcp client and BrowserHub to harvest both DataGate tenants for the DataGate replacement research; findings live in charger-work docs/datagate-replacement (PRs #44, #45, #46 merged)",
+    "2026-12-17: Reproduced and filed the search_invoices date bug (CHG-1168)"
+  ],
+  "in_progress": [],
+  "next_steps": [
+    "CHG-1168: normalize invoice_date/period_start/period_end to RFC3339 in client.search_invoices, fix the server.py docstring, reinstall the served copy (~/.mcp-servers/datagate-mcp, grokbot-datagate-ca/ga-mcp units)"
+  ],
+  "blockers": [],
+  "tried_and_rejected": [
+    "2026-12-17: DataGate public API invoice-search taxAmount is always 0; read tax from amount - subTotal or /invoices/{id}/details taxes[]"
+  ],
+  "notes": [
+    "2026-12-17: DataGate rejects bare YYYY-MM-DD in /invoices/search (needs 2026-12-01T00:00:00Z); the MCP search_invoices tool is broken for date filters until CHG-1168 lands",
+    "2026-12-17: The web app's internal API (app.dgportal.net/api/v1, bearer token in localStorage.auth) exposes far more than the public API; harvest scripts live in charger-work docs/datagate-replacement/scripts"
+  ],
+  "branch": "master",
+  "linear": {
+    "active": null,
+    "issues": [
+      "CHG-1168 - filed: search_invoices RFC3339 bug in this repo"
+    ]
+  }
+}
